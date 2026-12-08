@@ -1,0 +1,489 @@
+textarea.uma-native-field {
+	display: none;
+}
+
+.uma-editor {
+	min-width: 0;
+	--uma-background: #fff;
+	--uma-text: #1e1e1e;
+	--uma-border: #696e79;
+	--uma-gutter: #f4f6f9;
+	--uma-gutter-text: #4f5664;
+	--uma-active: #edf2f8;
+	--uma-selection: #dbe8ff;
+	--uma-fold-hover: #dae4f2;
+}
+
+.uma-site-wide,
+.uma-full-screen[open] {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	align-items: center;
+	gap: 6px;
+}
+
+.uma-tools {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 6px;
+}
+
+.uma-site-wide .cm-editor {
+	grid-column: 1 / -1;
+}
+
+.uma-icon-button {
+	display: grid;
+	place-items: center;
+	width: 36px;
+	height: 36px;
+	padding: 0;
+	border: 1px solid transparent;
+	border-radius: 4px;
+	background: transparent;
+	color: inherit;
+	cursor: pointer;
+}
+
+.uma-icon-button svg {
+	display: block;
+}
+
+.uma-icon-button:hover,
+.uma-icon-button[aria-expanded="true"] {
+	background: #e9edf9;
+	color: #1736aa;
+}
+
+.uma-icon-button[aria-expanded="true"] {
+	border-color: currentColor;
+}
+
+.uma-icon-button:focus-visible {
+	outline: 2px solid var(--wp-admin-theme-color, #3858e9);
+	outline-offset: 1px;
+}
+
+.uma-editor .cm-editor {
+	border: 1px solid var(--uma-border);
+	border-radius: 3px;
+	background: var(--uma-background);
+	color: var(--uma-text);
+}
+
+.uma-editor .cm-editor.cm-focused {
+	outline: 2px solid var(--wp-admin-theme-color, #3858e9);
+	outline-offset: 1px;
+}
+
+.uma-editor .cm-scroller {
+	min-height: min(280px, 48vh);
+	max-height: min(520px, 62vh);
+	font: 13px/1.55 ui-monospace, Menlo, Consolas, monospace;
+}
+
+.uma-editor .cm-content {
+	padding-block: 8px;
+}
+
+.uma-editor .cm-line {
+	min-block-size: 24px;
+	padding-inline: 8px;
+}
+
+.uma-editor .cm-tooltip-autocomplete {
+	max-width: min(34rem, 85vw);
+}
+
+.uma-editor .cm-panel.cm-search {
+	--uma-search-surface: #f5f7fa;
+	--uma-search-control: #fff;
+	--uma-search-hover: #e3ebfb;
+	--uma-search-text: #1b2639;
+	--uma-search-muted: #515864;
+	--uma-search-border: #61656e;
+	--uma-search-focus: #3858e9;
+	--uma-search-radius: 5px;
+
+	position: relative;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: 6px;
+	padding: 10px 46px 10px 10px;
+	border-top: 1px solid var(--uma-search-border);
+	background: var(--uma-search-surface);
+	color: var(--uma-search-text);
+	font: 13px/1.4 system-ui, sans-serif;
+}
+
+.uma-editor .cm-search br {
+	display: none;
+}
+
+.uma-editor .cm-search :is(.cm-textfield, button) {
+	box-sizing: border-box;
+	min-block-size: 32px;
+	margin: 0;
+	padding: 4px 8px;
+	border: 1px solid var(--uma-search-border);
+	border-radius: var(--uma-search-radius);
+	background: var(--uma-search-control);
+	color: var(--uma-search-text);
+	font: inherit;
+}
+
+.uma-editor .cm-search .cm-textfield {
+	flex: 1 1 100%;
+	width: 100%;
+	min-width: 0;
+}
+
+.uma-editor .cm-search .cm-textfield::placeholder {
+	color: var(--uma-search-muted);
+	opacity: 1;
+}
+
+.uma-editor .cm-search button {
+	white-space: normal;
+	cursor: pointer;
+}
+
+.uma-editor .cm-search button:hover {
+	background: var(--uma-search-hover);
+}
+
+.uma-editor .cm-search button[name="close"] {
+	position: absolute;
+	inset: 10px 8px auto auto;
+	display: grid;
+	place-items: center;
+	width: 32px;
+	padding: 0;
+	font-size: 20px;
+	line-height: 1;
+}
+
+.uma-editor .cm-search label {
+	display: inline-flex;
+	align-items: center;
+	gap: 5px;
+	min-block-size: 28px;
+	margin: 0;
+	font: inherit;
+	cursor: pointer;
+}
+
+.uma-editor .cm-search input[type="checkbox"] {
+	margin: 0;
+}
+
+.uma-editor .cm-search :is(button, input):focus-visible {
+	outline: 2px solid var(--uma-search-focus);
+	outline-offset: 1px;
+}
+
+.uma-site-wide .uma-workspace,
+.uma-full-screen .uma-workspace {
+	display: contents;
+}
+
+.uma-full-screen[open] {
+	box-sizing: border-box;
+	grid-template-rows: auto minmax(0, 1fr);
+	width: 100%;
+	height: 100%;
+	max-width: none;
+	max-height: none;
+	margin: 0;
+	padding: clamp(12px, 3vw, 32px);
+	overflow: auto;
+	overscroll-behavior: contain;
+	border: 0;
+	background: var(--uma-background);
+	color: var(--uma-text);
+}
+
+.uma-full-screen::backdrop {
+	overflow: hidden;
+	overscroll-behavior: contain;
+}
+
+.uma-full-screen .cm-editor {
+	grid-column: 1 / -1;
+	align-self: stretch;
+	min-height: 0;
+}
+
+.uma-full-screen .cm-scroller {
+	min-height: 0;
+	max-height: none;
+}
+
+.uma-dark {
+	--uma-background: #222a36;
+	--uma-text: #e1e8f4;
+	--uma-border: #8994a8;
+	--uma-gutter: #1b232f;
+	--uma-gutter-text: #b6c2d3;
+	--uma-active: #2c3849;
+	--uma-selection: #354965;
+	--uma-fold-hover: #394b64;
+}
+
+.uma-dark .cm-editor,
+.uma-dark .uma-full-screen[open] {
+	color-scheme: dark;
+}
+
+.uma-dark .uma-full-screen .uma-icon-button:hover,
+.uma-dark .uma-full-screen .uma-icon-button[aria-expanded="true"] {
+	background: #383f4d;
+	color: #f0f3fa;
+	border-color: #a1acc0;
+}
+
+.uma-dark .uma-full-screen .uma-icon-button:focus-visible,
+.uma-dark .cm-editor.cm-focused {
+	outline: 2px solid #8db3ff;
+	outline-offset: 1px;
+}
+
+.uma-dark .cm-panel.cm-search {
+	--uma-search-surface: #20252d;
+	--uma-search-control: #383f4d;
+	--uma-search-hover: #46536a;
+	--uma-search-text: #f0f3fa;
+	--uma-search-muted: #c3cee0;
+	--uma-search-border: #a1acc0;
+	--uma-search-focus: #8db3ff;
+}
+
+.uma-block-editor > .uma-expand-control {
+	display: flex;
+	justify-content: flex-end;
+	margin-block-end: 4px;
+}
+
+.uma-block-editor > .uma-workspace .cm-scroller {
+	min-height: 7lh;
+	max-height: min(300px, 45vh);
+}
+
+.uma-editor .cm-scroller {
+	line-height: 24px;
+}
+
+.uma-editor .cm-gutters {
+	align-self: stretch;
+	height: auto;
+	border-color: var(--uma-border);
+	background: var(--uma-gutter);
+	color: var(--uma-gutter-text);
+}
+
+.uma-editor .cm-activeLine,
+.uma-editor .cm-activeLineGutter {
+	background: var(--uma-active);
+}
+
+.uma-editor .cm-selectionBackground,
+.uma-editor .cm-editor.cm-focused > .cm-scroller > .cm-selectionLayer .cm-selectionBackground {
+	background: var(--uma-selection);
+}
+
+.uma-editor .cm-foldGutter {
+	min-width: 24px;
+}
+
+.uma-editor .cm-foldGutter .cm-gutterElement:has(> .uma-fold-chevron) {
+	display: grid;
+	place-items: center;
+	cursor: pointer;
+}
+
+.uma-editor .cm-foldGutter .cm-gutterElement:has(> .uma-fold-chevron):hover,
+.uma-editor .uma-unfold:hover {
+	background: var(--uma-fold-hover);
+}
+
+.uma-editor .cm-foldGutter .uma-fold-chevron {
+	box-sizing: border-box;
+	inline-size: 7px;
+	block-size: 7px;
+	margin-inline-start: -2px;
+	padding: 0;
+	border: solid currentColor;
+	border-width: 0 1.5px 1.5px 0;
+	transform: rotate(-45deg);
+}
+
+.uma-editor .cm-foldGutter .uma-fold-chevron[data-fold="open"] {
+	margin-inline-start: 0;
+	transform: translateY(-2px) rotate(45deg);
+}
+
+.uma-editor .uma-unfold {
+	display: inline-grid;
+	place-items: center;
+	min-inline-size: 24px;
+	min-block-size: 24px;
+	margin-inline: 3px;
+	padding: 0 4px;
+	border: 1px solid transparent;
+	border-radius: 4px;
+	background: var(--uma-active);
+	color: inherit;
+	font: inherit;
+	line-height: 1;
+	cursor: pointer;
+}
+
+.uma-editor .cm-panels .cm-gotoLine :is(button, input):focus-visible,
+.uma-editor .uma-unfold:focus-visible {
+	outline: 2px solid var(--wp-admin-theme-color, #3858e9);
+	outline-offset: 1px;
+}
+
+.uma-dark .uma-unfold:focus-visible {
+	outline-color: #8db3ff;
+}
+
+.uma-editor .cm-tooltip-autocomplete ul li[aria-selected] {
+	outline: 2px solid currentColor;
+	outline-offset: -2px;
+}
+
+.uma-editor .cm-tooltip-autocomplete ul li {
+	min-height: 24px;
+}
+
+.uma-editor .cm-tooltip.cm-completionInfo {
+	max-width: min(25rem, 75vw);
+	overflow-wrap: anywhere;
+}
+
+.uma-dark .cm-content .cm-searchMatch,
+.uma-dark .cm-content .cm-selectionMatch,
+.uma-dark .cm-content .cm-matchingBracket,
+.uma-dark .cm-content .cm-nonmatchingBracket,
+.uma-dark .cm-content .cm-snippetField {
+	background: #394361;
+}
+
+@media (forced-colors: active) {
+	.uma-editor :is(.uma-icon-button, .uma-unfold, .cm-search button, .cm-search input):focus-visible,
+	.uma-editor .cm-editor.cm-focused {
+		outline-color: Highlight;
+	}
+
+	.uma-editor :is(.cm-searchMatch, .cm-matchingBracket, .cm-snippetField),
+	.uma-editor .cm-tooltip-autocomplete ul li[aria-selected],
+	.uma-icon-button[aria-expanded="true"] {
+		outline: 2px solid Highlight;
+		outline-offset: -2px;
+	}
+}
+
+.uma-block-editor .cm-tooltip.cm-tooltip-autocomplete {
+	box-sizing: border-box;
+	inline-size: min(100%, 26rem);
+	max-inline-size: 100%;
+}
+
+.uma-block-editor .cm-tooltip.cm-tooltip-autocomplete > ul {
+	box-sizing: border-box;
+	min-inline-size: 0;
+	max-inline-size: 100%;
+	white-space: normal;
+}
+
+.uma-block-editor .cm-tooltip.cm-tooltip-autocomplete > ul > li {
+	line-height: 1.5;
+	overflow-wrap: anywhere;
+	text-overflow: clip;
+}
+
+.uma-block-editor .uma-completion-help {
+	display: none;
+	margin: 0.25em 0.35em;
+	font-family: system-ui, sans-serif;
+}
+
+.uma-block-editor li[aria-selected="true"] .uma-completion-help {
+	display: block;
+}
+
+.block-editor-global-styles-advanced-panel:has(.uma-editor) .components-notice__dismiss {
+	min-inline-size: 24px;
+	min-block-size: 24px;
+}
+
+.uma-block-editor .cm-lineNumbers .cm-gutterElement {
+	box-sizing: border-box;
+	min-inline-size: calc(2ch + 4px);
+	padding-inline: 2px;
+}
+
+/* CodeMirror sets display: flex !important on every gutter. */
+.uma-block-editor .cm-foldGutter:not(:has(.cm-gutterElement:not(:first-child) > .uma-fold-chevron)) {
+	display: none !important;
+}
+
+.uma-modal-notice {
+	display: none;
+}
+
+.uma-full-screen[open]:has(.uma-modal-notice:not(:empty)) {
+	grid-template-rows: auto auto minmax(0, 1fr);
+}
+
+.uma-full-screen[open] .uma-modal-notice {
+	display: block;
+	grid-column: 1 / -1;
+}
+
+.uma-full-screen[open] .uma-modal-notice:not(:empty) {
+	padding: 8px 12px;
+	border: 1px solid #b23836;
+	border-radius: 4px;
+	background: #fff2f1;
+	color: #7f211f;
+}
+
+.uma-full-screen[open] .uma-modal-notice:empty {
+	position: absolute;
+	inline-size: 1px;
+	block-size: 1px;
+	overflow: hidden;
+	clip-path: inset(50%);
+}
+
+.components-base-control__field:has(> .uma-block-editor > .uma-expand-control):has(> label.components-base-control__label) {
+	display: grid;
+	grid-template-columns: minmax(0, 1fr) auto;
+	align-items: center;
+	gap: 4px 8px;
+}
+
+.components-base-control__field:has(> .uma-block-editor > .uma-expand-control) > label.components-base-control__label {
+	grid-column: 1;
+	grid-row: 1;
+	margin-block: 0;
+	text-box: trim-both cap alphabetic;
+}
+
+.components-base-control__field:has(> label.components-base-control__label) > .uma-block-editor {
+	display: contents;
+}
+
+.components-base-control__field:has(> label.components-base-control__label) > .uma-block-editor > .uma-expand-control {
+	grid-column: 2;
+	grid-row: 1;
+	justify-self: end;
+	margin-block: 0;
+}
+
+.components-base-control__field:has(> label.components-base-control__label) > .uma-block-editor > .uma-workspace {
+	grid-column: 1 / -1;
+}
