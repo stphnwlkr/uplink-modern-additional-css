@@ -4,7 +4,7 @@ Tags: css, additional css, code editor, site editor, block editor
 Requires at least: 7.2
 Tested up to: 7.2
 Requires PHP: 8.3
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/old-licenses/gpl-2.0.html
 
@@ -30,6 +30,9 @@ The editor loads in WordPress admin. Access follows the WordPress edit_css capab
 3. Open a supported Additional CSS field in the Site Editor or the block editor.
 
 == Changelog ==
+
+= 1.0.1 =
+* Add GitHub release updates to the WordPress admin.
 
 = 1.0.0 =
 * Initial public release.
